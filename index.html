@@ -16,7 +16,7 @@
     .btn-admin-entry:hover { color: #475569; border-color: #e2e8f0; }
     
     .container { max-width: 680px; width: 100%; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
-    .admin-container { max-width: 1024px; width: 100%; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
+    .admin-container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
     .hidden { display: none !important; }
     
     .banner-loading { background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; font-size: 14px; color: #92400e; text-align: center; }
@@ -28,19 +28,30 @@
     .card-title { font-size: 16px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 8px; }
     .step-num { background-color: #f1f5f9; color: #475569; width: 24px; height: 24px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
     .tag-multi { font-size: 12px; background-color: #fef2f2; color: #dc2626; padding: 2px 8px; border-radius: 9999px; font-weight: 600; }
+    .tag-multi-blue { font-size: 12px; background-color: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 9999px; font-weight: 600; }
     .sub-label { font-size: 12px; color: #64748b; margin-bottom: 8px; }
     
     .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) {
       .grid-6 { grid-template-columns: repeat(6, 1fr); }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
     
     .btn-option, .btn-event { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background-color: #ffffff; color: #334155; font-size: 14px; cursor: pointer; transition: all 0.15s; text-align: center; }
     .btn-option:hover, .btn-event:hover { background-color: #f8fafc; }
     .btn-option.active { background-color: #2563eb; color: #ffffff; border-color: #2563eb; font-weight: 600; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2); }
+    .btn-option.viewing { border-color: #2563eb; background-color: #eff6ff; color: #1d4ed8; font-weight: 600; }
     .btn-event.active { background-color: #dc2626; color: #ffffff; border-color: #dc2626; font-weight: 600; box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2); }
+
+    .selected-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; background-color: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 9999px; font-size: 13px; font-weight: 600; }
+    .chip button { background: none; border: none; color: #1e40af; font-weight: 700; cursor: pointer; font-size: 14px; line-height: 1; }
+
+    .form-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; color: #1e293b; background-color: #ffffff; }
+    .form-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
     
     .divider { border-top: 1px solid #f1f5f9; padding-top: 12px; }
     .btn-submit { width: 100%; background-color: #2563eb; color: #ffffff; font-weight: 700; padding: 16px; border: none; border-radius: 16px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); transition: background-color 0.2s; }
@@ -104,31 +115,62 @@
 
   <!-- 老師快速通報介面 -->
   <main id="teacher-view" class="container hidden">
-    <div class="banner-info">💡 全程只需點選按鈕，無需輸入學生個資。紀錄僅供行政端進行校園安全熱點分析。</div>
+    <div class="banner-info">💡 快速點選事件選項並簡述當事人，紀錄僅供行政端進行校園安全與輔導追蹤分析。</div>
 
-    <!-- 1. 班級選擇 -->
+    <!-- 1. 事件／通報日期 -->
     <section class="card">
-      <h2 class="card-title"><span class="step-num">1</span>涉入學生年級與班級</h2>
+      <h2 class="card-title"><span class="step-num">1</span>事件／通報日期</h2>
       <div>
-        <p class="sub-label">選擇年級</p>
-        <div class="grid-6" id="grade-group">
-          <button type="button" onclick="selectGrade('一年級', this)" class="btn-option">一年級</button>
-          <button type="button" onclick="selectGrade('二年級', this)" class="btn-option">二年級</button>
-          <button type="button" onclick="selectGrade('三年級', this)" class="btn-option">三年級</button>
-          <button type="button" onclick="selectGrade('四年級', this)" class="btn-option">四年級</button>
-          <button type="button" onclick="selectGrade('五年級', this)" class="btn-option">五年級</button>
-          <button type="button" onclick="selectGrade('六年級', this)" class="btn-option">六年級</button>
-        </div>
-      </div>
-      <div id="class-container" class="hidden divider">
-        <p class="sub-label">選擇班級</p>
-        <div class="grid-3" id="class-group"></div>
+        <p class="sub-label">預設為今日，若為補登請點選實際發生日期</p>
+        <input type="date" id="incident-date" class="form-input">
       </div>
     </section>
 
-    <!-- 2. 通報教師身分 -->
+    <!-- 2. 涉入學生年級與班級（可跨年級複選） -->
     <section class="card">
-      <h2 class="card-title"><span class="step-num">2</span>通報教師身分</h2>
+      <div class="card-header">
+        <h2 class="card-title"><span class="step-num">2</span>涉入學生年級與班級</h2>
+        <span class="tag-multi-blue">可跨班複選</span>
+      </div>
+      <div>
+        <p class="sub-label">先點選年級，再勾選該年級涉入班級（可切換多個年級複選）</p>
+        <div class="grid-6" id="grade-group">
+          <button type="button" onclick="viewGrade('一年級', this)" class="btn-option">一年級</button>
+          <button type="button" onclick="viewGrade('二年級', this)" class="btn-option">二年級</button>
+          <button type="button" onclick="viewGrade('三年級', this)" class="btn-option">三年級</button>
+          <button type="button" onclick="viewGrade('四年級', this)" class="btn-option">四年級</button>
+          <button type="button" onclick="viewGrade('五年級', this)" class="btn-option">五年級</button>
+          <button type="button" onclick="viewGrade('六年級', this)" class="btn-option">六年級</button>
+        </div>
+      </div>
+      <div id="class-container" class="hidden divider">
+        <p class="sub-label" id="class-sub-label">選擇班級（可多選）</p>
+        <div class="grid-3" id="class-group"></div>
+      </div>
+      <div id="selected-classes-box" class="hidden divider">
+        <p class="sub-label">已選涉入班級：</p>
+        <div class="selected-chips" id="selected-classes-chips"></div>
+      </div>
+    </section>
+
+    <!-- 3. 當事人簡述 -->
+    <section class="card">
+      <h2 class="card-title"><span class="step-num">3</span>當事人簡述</h2>
+      <div class="grid-2">
+        <div>
+          <p class="sub-label">行為人（簡述名字或班級座號）</p>
+          <input type="text" id="actor-input" class="form-input" placeholder="例如：三甲王小明、五乙陳小華">
+        </div>
+        <div>
+          <p class="sub-label">被行為人（簡述名字或班級座號，無則填無）</p>
+          <input type="text" id="target-input" class="form-input" placeholder="例如：三甲林小美（無則填無）">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 通報教師身分 -->
+    <section class="card">
+      <h2 class="card-title"><span class="step-num">4</span>通報教師身分</h2>
       <div class="grid-3" id="role-group">
         <button type="button" onclick="selectSingle('teacherRole', '導師', this)" class="btn-option">導師</button>
         <button type="button" onclick="selectSingle('teacherRole', '科任', this)" class="btn-option">科任</button>
@@ -136,22 +178,22 @@
       </div>
     </section>
 
-    <!-- 3. 發生時段 -->
+    <!-- 5. 發生時段 -->
     <section class="card">
-      <h2 class="card-title"><span class="step-num">3</span>發生時段</h2>
+      <h2 class="card-title"><span class="step-num">5</span>發生時段</h2>
       <div class="grid-3" id="time-group"></div>
     </section>
 
-    <!-- 4. 發生地點 -->
+    <!-- 6. 發生地點 -->
     <section class="card">
-      <h2 class="card-title"><span class="step-num">4</span>發生地點</h2>
+      <h2 class="card-title"><span class="step-num">6</span>發生地點</h2>
       <div class="grid-3" id="location-group"></div>
     </section>
 
-    <!-- 5. 事件類型 -->
+    <!-- 7. 事件類型 -->
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title"><span class="step-num">5</span>事件類型</h2>
+        <h2 class="card-title"><span class="step-num">7</span>事件類型</h2>
         <span class="tag-multi">可複選</span>
       </div>
       <div class="grid-3" id="event-group"></div>
@@ -202,7 +244,7 @@
         <div id="chart-location"></div>
       </div>
       <div class="card">
-        <h3 style="font-size:14px; font-weight:700; color:#334155;">各年級通報件數</h3>
+        <h3 style="font-size:14px; font-weight:700; color:#334155;">各年級涉入件數（含跨年級累計）</h3>
         <div id="chart-grade"></div>
       </div>
       <div class="card">
@@ -217,12 +259,15 @@
         <table>
           <thead>
             <tr>
-              <th>時間</th>
-              <th>班級</th>
+              <th>事件日期</th>
+              <th>涉入班級</th>
+              <th>行為人</th>
+              <th>被行為人</th>
               <th>通報人</th>
               <th>時段</th>
               <th>地點</th>
               <th>事件類型</th>
+              <th>系統登記時間</th>
             </tr>
           </thead>
           <tbody id="records-table"></tbody>
@@ -250,9 +295,12 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyXUOU5UR29C8tXQnA4lIz5WZcJFR2M0b4K4zUfv03WN2KlPpcUKgbQZ8wIGb_15jaM/exec";
 
+    let activeViewingGrade = "";
     let formData = {
-      grade: "",
-      className: "",
+      incidentDate: "",
+      gradeClasses: [], // 儲存格式：["一年級甲班", "三年級乙班"]
+      actor: "",
+      target: "",
       teacherRole: "",
       timeSlot: "",
       location: "",
@@ -260,7 +308,17 @@
     };
     let currentAdminPwd = "";
 
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('incident-date').value = getTodayDateStr();
+
       try {
         const res = await fetch(API_URL);
         const result = await res.json();
@@ -281,7 +339,7 @@
     function renderDynamicButtons(containerId, field, items, isMulti) {
       const container = document.getElementById(containerId);
       container.innerHTML = items.map(item => {
-        const safeItem = item.replace(/'/g, "\'");
+        const safeItem = item.replace(/'/g, "\\'");
         if (isMulti) {
           return `<button type="button" onclick="toggleEvent('${safeItem}', this)" class="btn-event">${item}</button>`;
         } else {
@@ -290,20 +348,61 @@
       }).join('');
     }
 
-    function selectGrade(grade, btn) {
-      formData.grade = grade;
-      formData.className = "";
-      document.querySelectorAll('#grade-group button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function viewGrade(grade, btn) {
+      activeViewingGrade = grade;
+      document.querySelectorAll('#grade-group button').forEach(b => b.classList.remove('viewing'));
+      btn.classList.add('viewing');
 
       const classContainer = document.getElementById('class-container');
       const classGroup = document.getElementById('class-group');
+      document.getElementById('class-sub-label').innerText = `選擇 ${grade} 班級（可複選）`;
       classContainer.classList.remove('hidden');
       
       const classes = (grade === '六年級') ? ['甲班', '乙班'] : ['甲班', '乙班', '丙班'];
-      classGroup.innerHTML = classes.map(c => 
-        `<button type="button" onclick="selectSingle('className', '${c}', this)" class="btn-option">${c}</button>`
-      ).join('');
+      classGroup.innerHTML = classes.map(c => {
+        const fullLabel = `${grade}${c}`;
+        const isActive = formData.gradeClasses.includes(fullLabel) ? 'active' : '';
+        return `<button type="button" onclick="toggleGradeClass('${fullLabel}', this)" class="btn-option ${isActive}">${c}</button>`;
+      }).join('');
+    }
+
+    function toggleGradeClass(fullLabel, btn) {
+      const idx = formData.gradeClasses.indexOf(fullLabel);
+      if (idx > -1) {
+        formData.gradeClasses.splice(idx, 1);
+        if (btn) btn.classList.remove('active');
+      } else {
+        formData.gradeClasses.push(fullLabel);
+        if (btn) btn.classList.add('active');
+      }
+      renderSelectedClasses();
+    }
+
+    function removeGradeClass(fullLabel) {
+      const idx = formData.gradeClasses.indexOf(fullLabel);
+      if (idx > -1) {
+        formData.gradeClasses.splice(idx, 1);
+        renderSelectedClasses();
+        if (activeViewingGrade) {
+          const gradeBtn = Array.from(document.querySelectorAll('#grade-group button'))
+            .find(b => b.innerText === activeViewingGrade);
+          if (gradeBtn) viewGrade(activeViewingGrade, gradeBtn);
+        }
+      }
+    }
+
+    function renderSelectedClasses() {
+      const box = document.getElementById('selected-classes-box');
+      const chips = document.getElementById('selected-classes-chips');
+      if (formData.gradeClasses.length === 0) {
+        box.classList.add('hidden');
+        chips.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      chips.innerHTML = formData.gradeClasses.map(gc => `
+        <span class="chip">${gc}<button type="button" onclick="removeGradeClass('${gc}')" title="移除">×</button></span>
+      `).join('');
     }
 
     function selectSingle(field, value, btn) {
@@ -324,8 +423,12 @@
     }
 
     async function submitReport() {
-      if (!formData.grade || !formData.className || !formData.teacherRole || !formData.timeSlot || !formData.location || formData.events.length === 0) {
-        alert("請確認「年級、班級、教師身分、時段、地點、事件類型」皆已點選完成！");
+      formData.incidentDate = document.getElementById('incident-date').value;
+      formData.actor = document.getElementById('actor-input').value.trim();
+      formData.target = document.getElementById('target-input').value.trim();
+
+      if (!formData.incidentDate || formData.gradeClasses.length === 0 || !formData.actor || !formData.target || !formData.teacherRole || !formData.timeSlot || !formData.location || formData.events.length === 0) {
+        alert("請確認「事件日期、涉入班級、行為人、被行為人、教師身分、時段、地點、事件類型」皆已填寫或點選完成！");
         return;
       }
 
@@ -354,9 +457,23 @@
     }
 
     function resetForm() {
-      formData = { grade: "", className: "", teacherRole: "", timeSlot: "", location: "", events: [] };
-      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      activeViewingGrade = "";
+      formData = {
+        incidentDate: getTodayDateStr(),
+        gradeClasses: [],
+        actor: "",
+        target: "",
+        teacherRole: "",
+        timeSlot: "",
+        location: "",
+        events: []
+      };
+      document.getElementById('incident-date').value = getTodayDateStr();
+      document.getElementById('actor-input').value = "";
+      document.getElementById('target-input').value = "";
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active', 'viewing'));
       document.getElementById('class-container').classList.add('hidden');
+      document.getElementById('selected-classes-box').classList.add('hidden');
     }
 
     function openLoginModal() {
@@ -453,17 +570,25 @@
         renderBarChart('chart-location', {}, '#2563eb');
         renderBarChart('chart-grade', {}, '#10b981');
         renderBarChart('chart-time', {}, '#d97706');
-        document.getElementById('records-table').innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">目前尚無通報紀錄</td></tr>';
+        document.getElementById('records-table').innerHTML = '<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding:20px;">目前尚無通報紀錄</td></tr>';
         return;
       }
 
-      const countMap = (arr) => arr.reduce((acc, v) => (acc[v] = (acc[v] || 0) + 1, acc), {});
+      const countMap = (arr) => arr.filter(Boolean).reduce((acc, v) => (acc[v] = (acc[v] || 0) + 1, acc), {});
       const getTop = (map) => Object.entries(map).sort((a, b) => b[1] - a[1])[0]?.[0] || "-";
 
       const locCounts = countMap(records.map(r => r.location));
       const timeCounts = countMap(records.map(r => r.timeSlot));
-      const gradeCounts = countMap(records.map(r => r.grade));
-      const eventCounts = countMap(records.flatMap(r => r.events));
+      // 拆解複選班級中的年級（例如「三年級甲班」->「三年級」）進行統計
+      const gradeList = records.flatMap(r => {
+        const uniqueGrades = new Set((r.gradeClasses || []).map(gc => {
+          const match = gc.match(/^(一年級|二年級|三年級|四年級|五年級|六年級)/);
+          return match ? match[1] : gc;
+        }));
+        return Array.from(uniqueGrades);
+      });
+      const gradeCounts = countMap(gradeList);
+      const eventCounts = countMap(records.flatMap(r => r.events || []));
 
       document.getElementById('kpi-location').innerText = getTop(locCounts);
       document.getElementById('kpi-event').innerText = getTop(eventCounts);
@@ -477,12 +602,15 @@
       const tbody = document.getElementById('records-table');
       tbody.innerHTML = records.slice().reverse().slice(0, 30).map(r => `
         <tr>
-          <td style="font-size:12px; color:#64748b; white-space:nowrap;">${r.timestamp}</td>
-          <td style="font-weight:600; white-space:nowrap;">${r.grade}${r.className}</td>
+          <td style="font-weight:600; white-space:nowrap;">${r.incidentDate || '-'}</td>
+          <td style="font-weight:600; color:#1e40af;">${(r.gradeClasses || []).join('、')}</td>
+          <td style="white-space:nowrap;">${r.actor || '-'}</td>
+          <td style="white-space:nowrap;">${r.target || '-'}</td>
           <td style="white-space:nowrap;">${r.teacherRole}</td>
           <td style="white-space:nowrap;">${r.timeSlot}</td>
           <td style="white-space:nowrap;">${r.location}</td>
-          <td style="color:#dc2626; font-weight:600;">${r.events.join('、')}</td>
+          <td style="color:#dc2626; font-weight:600;">${(r.events || []).join('、')}</td>
+          <td style="font-size:12px; color:#64748b; white-space:nowrap;">${r.timestamp}</td>
         </tr>
       `).join('');
     }
